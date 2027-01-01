@@ -1,0 +1,409 @@
+{
+  "dataset": {
+    "source_url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+    "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+    "rows": 7043,
+    "columns_in_file": 21,
+    "churn_yes": 1869,
+    "churn_no": 5174,
+    "churn_rate": 0.2653698707936959,
+    "blank_total_charges_cells": 11,
+    "blank_total_charges_all_tenure_zero": true,
+    "numeric_features": [
+      "SeniorCitizen",
+      "tenure",
+      "MonthlyCharges",
+      "TotalCharges"
+    ],
+    "categorical_features": [
+      "gender",
+      "Partner",
+      "Dependents",
+      "PhoneService",
+      "MultipleLines",
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "StreamingTV",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "PaymentMethod"
+    ],
+    "dropped_columns": [
+      "customerID (identifier)",
+      "Churn (target)"
+    ]
+  },
+  "split": {
+    "seed": 42,
+    "test_fraction": 0.2,
+    "stratified": true,
+    "train_n": 5634,
+    "test_n": 1409,
+    "train_churn_rate": 0.2653532126375577,
+    "test_churn_rate": 0.2654364797728886,
+    "test_churners": 374
+  },
+  "preprocessing": "ColumnTransformer inside every pipeline, fit on training folds only: numeric = median imputation + StandardScaler; categorical = most-frequent imputation + OneHotEncoder(handle_unknown='ignore').",
+  "selection_rule": "Highest 5-fold out-of-fold PR-AUC (average precision) on the training set",
+  "candidate_models": {
+    "logistic_regression": {
+      "cv_out_of_fold_train": {
+        "threshold": 0.5,
+        "accuracy": 0.8020944266950657,
+        "precision": 0.6527331189710611,
+        "recall_sensitivity": 0.5431438127090301,
+        "specificity": 0.8956269630345494,
+        "f1": 0.592917123037605,
+        "roc_auc": 0.8455832076156246,
+        "pr_auc_average_precision": 0.6583183499721258,
+        "brier": 0.13507053630730376,
+        "log_loss": 0.4167029729765809,
+        "confusion_matrix": {
+          "tn": 3707,
+          "fp": 432,
+          "fn": 683,
+          "tp": 812
+        },
+        "flagged_for_retention": 1244,
+        "flagged_fraction": 0.2208022719204828
+      },
+      "test": {
+        "threshold": 0.5,
+        "accuracy": 0.8055358410220014,
+        "precision": 0.6572327044025157,
+        "recall_sensitivity": 0.5588235294117647,
+        "specificity": 0.8946859903381642,
+        "f1": 0.6040462427745664,
+        "roc_auc": 0.8418610659019866,
+        "pr_auc_average_precision": 0.6334285921532531,
+        "brier": 0.1380862863370789,
+        "log_loss": 0.42052156774730337,
+        "confusion_matrix": {
+          "tn": 926,
+          "fp": 109,
+          "fn": 165,
+          "tp": 209
+        },
+        "flagged_for_retention": 318,
+        "flagged_fraction": 0.22569198012775019
+      }
+    },
+    "logistic_regression_balanced": {
+      "cv_out_of_fold_train": {
+        "threshold": 0.5,
+        "accuracy": 0.748136315228967,
+        "precision": 0.5163793103448275,
+        "recall_sensitivity": 0.8013377926421404,
+        "specificity": 0.7289200289925103,
+        "f1": 0.6280471821756225,
+        "roc_auc": 0.8454684657968375,
+        "pr_auc_average_precision": 0.6569158393799568,
+        "brier": 0.16526300209138037,
+        "log_loss": 0.4908492081580142,
+        "confusion_matrix": {
+          "tn": 3017,
+          "fp": 1122,
+          "fn": 297,
+          "tp": 1198
+        },
+        "flagged_for_retention": 2320,
+        "flagged_fraction": 0.41178558750443733
+      },
+      "test": {
+        "threshold": 0.5,
+        "accuracy": 0.7381121362668559,
+        "precision": 0.504302925989673,
+        "recall_sensitivity": 0.7834224598930482,
+        "specificity": 0.7217391304347827,
+        "f1": 0.6136125654450262,
+        "roc_auc": 0.8412978893797307,
+        "pr_auc_average_precision": 0.6325780038908728,
+        "brier": 0.16878091498854744,
+        "log_loss": 0.496920230012744,
+        "confusion_matrix": {
+          "tn": 747,
+          "fp": 288,
+          "fn": 81,
+          "tp": 293
+        },
+        "flagged_for_retention": 581,
+        "flagged_fraction": 0.41234918381831087
+      }
+    },
+    "random_forest": {
+      "cv_out_of_fold_train": {
+        "threshold": 0.5,
+        "accuracy": 0.7965921192758253,
+        "precision": 0.655664585191793,
+        "recall_sensitivity": 0.4916387959866221,
+        "specificity": 0.906740758637352,
+        "f1": 0.5619266055045872,
+        "roc_auc": 0.8362999480429651,
+        "pr_auc_average_precision": 0.6359027047113663,
+        "brier": 0.1388340582499694,
+        "log_loss": 0.4286131007377192,
+        "confusion_matrix": {
+          "tn": 3753,
+          "fp": 386,
+          "fn": 760,
+          "tp": 735
+        },
+        "flagged_for_retention": 1121,
+        "flagged_fraction": 0.1989705360312389
+      },
+      "test": {
+        "threshold": 0.5,
+        "accuracy": 0.7955997161107168,
+        "precision": 0.6503496503496503,
+        "recall_sensitivity": 0.49732620320855614,
+        "specificity": 0.9033816425120773,
+        "f1": 0.5636363636363636,
+        "roc_auc": 0.835226949804955,
+        "pr_auc_average_precision": 0.6363560628926982,
+        "brier": 0.13924646251232284,
+        "log_loss": 0.4284811760224762,
+        "confusion_matrix": {
+          "tn": 935,
+          "fp": 100,
+          "fn": 188,
+          "tp": 186
+        },
+        "flagged_for_retention": 286,
+        "flagged_fraction": 0.20298083747338538
+      }
+    },
+    "hist_gradient_boosting": {
+      "cv_out_of_fold_train": {
+        "threshold": 0.5,
+        "accuracy": 0.786119985800497,
+        "precision": 0.6178861788617886,
+        "recall_sensitivity": 0.5083612040133779,
+        "specificity": 0.8864460014496255,
+        "f1": 0.5577981651376147,
+        "roc_auc": 0.830672185047848,
+        "pr_auc_average_precision": 0.6356754025718805,
+        "brier": 0.14455392590215177,
+        "log_loss": 0.45848932799069414,
+        "confusion_matrix": {
+          "tn": 3669,
+          "fp": 470,
+          "fn": 735,
+          "tp": 760
+        },
+        "flagged_for_retention": 1230,
+        "flagged_fraction": 0.21831735889243875
+      },
+      "test": {
+        "threshold": 0.5,
+        "accuracy": 0.7856635911994322,
+        "precision": 0.6118012422360248,
+        "recall_sensitivity": 0.5267379679144385,
+        "specificity": 0.8792270531400966,
+        "f1": 0.5660919540229885,
+        "roc_auc": 0.8285166240409207,
+        "pr_auc_average_precision": 0.6302304210291444,
+        "brier": 0.14509084811505873,
+        "log_loss": 0.459236970325513,
+        "confusion_matrix": {
+          "tn": 910,
+          "fp": 125,
+          "fn": 177,
+          "tp": 197
+        },
+        "flagged_for_retention": 322,
+        "flagged_fraction": 0.22853087295954577
+      }
+    }
+  },
+  "headline_model": "logistic_regression",
+  "headline_test_at_0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.8055358410220014,
+    "precision": 0.6572327044025157,
+    "recall_sensitivity": 0.5588235294117647,
+    "specificity": 0.8946859903381642,
+    "f1": 0.6040462427745664,
+    "roc_auc": 0.8418610659019866,
+    "pr_auc_average_precision": 0.6334285921532531,
+    "brier": 0.1380862863370789,
+    "log_loss": 0.42052156774730337,
+    "confusion_matrix": {
+      "tn": 926,
+      "fp": 109,
+      "fn": 165,
+      "tp": 209
+    },
+    "flagged_for_retention": 318,
+    "flagged_fraction": 0.22569198012775019
+  },
+  "headline_test_roc_auc_bootstrap_95ci": [
+    0.8181417832989026,
+    0.8631481813995374
+  ],
+  "headline_test_pr_auc_bootstrap_95ci": [
+    0.5774977551901407,
+    0.6864978413580656
+  ],
+  "prevalence_baseline_test": {
+    "threshold": 0.5,
+    "accuracy": 0.7345635202271115,
+    "precision": 0.0,
+    "recall_sensitivity": 0.0,
+    "specificity": 1.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "pr_auc_average_precision": 0.2654364797728886,
+    "brier": 0.1949799619120813,
+    "log_loss": 0.5786668578341829,
+    "confusion_matrix": {
+      "tn": 1035,
+      "fp": 0,
+      "fn": 374,
+      "tp": 0
+    },
+    "flagged_for_retention": 0,
+    "flagged_fraction": 0.0
+  },
+  "recall_targeted_threshold": {
+    "target_recall_on_train_oof": 0.8,
+    "threshold": 0.2670091586034725,
+    "chosen_from": "Out-of-fold predictions on the training set only",
+    "test_at_threshold": {
+      "threshold": 0.2670091586034725,
+      "accuracy": 0.7459190915542938,
+      "precision": 0.5140350877192983,
+      "recall_sensitivity": 0.7834224598930482,
+      "specificity": 0.7323671497584541,
+      "f1": 0.6207627118644068,
+      "roc_auc": 0.8418610659019866,
+      "pr_auc_average_precision": 0.6334285921532531,
+      "brier": 0.1380862863370789,
+      "log_loss": 0.42052156774730337,
+      "confusion_matrix": {
+        "tn": 758,
+        "fp": 277,
+        "fn": 81,
+        "tp": 293
+      },
+      "flagged_for_retention": 570,
+      "flagged_fraction": 0.40454222853087296
+    }
+  },
+  "permutation_importance_test_pr_auc": [
+    {
+      "feature": "tenure",
+      "pr_auc_drop_mean": 0.23636469843945793,
+      "pr_auc_drop_std": 0.007933089657325977
+    },
+    {
+      "feature": "InternetService",
+      "pr_auc_drop_mean": 0.07452242153837539,
+      "pr_auc_drop_std": 0.015347946855096363
+    },
+    {
+      "feature": "MonthlyCharges",
+      "pr_auc_drop_mean": 0.06273943684817179,
+      "pr_auc_drop_std": 0.014246143582932129
+    },
+    {
+      "feature": "Contract",
+      "pr_auc_drop_mean": 0.0430606534037309,
+      "pr_auc_drop_std": 0.005648626909519933
+    },
+    {
+      "feature": "TotalCharges",
+      "pr_auc_drop_mean": 0.0252756506857036,
+      "pr_auc_drop_std": 0.009348362278247063
+    },
+    {
+      "feature": "StreamingMovies",
+      "pr_auc_drop_mean": 0.012627411956454171,
+      "pr_auc_drop_std": 0.009879207056848398
+    },
+    {
+      "feature": "TechSupport",
+      "pr_auc_drop_mean": 0.011394579302258323,
+      "pr_auc_drop_std": 0.004099394818882924
+    },
+    {
+      "feature": "OnlineSecurity",
+      "pr_auc_drop_mean": 0.009353485440783927,
+      "pr_auc_drop_std": 0.0036254709170452505
+    },
+    {
+      "feature": "PaperlessBilling",
+      "pr_auc_drop_mean": 0.007510438712334455,
+      "pr_auc_drop_std": 0.007330085824081396
+    },
+    {
+      "feature": "PaymentMethod",
+      "pr_auc_drop_mean": 0.005149011555884708,
+      "pr_auc_drop_std": 0.007023233262210719
+    },
+    {
+      "feature": "DeviceProtection",
+      "pr_auc_drop_mean": 0.003250735038011654,
+      "pr_auc_drop_std": 0.0020692085857124546
+    },
+    {
+      "feature": "OnlineBackup",
+      "pr_auc_drop_mean": 0.003230522962587823,
+      "pr_auc_drop_std": 0.0031221235887280855
+    },
+    {
+      "feature": "StreamingTV",
+      "pr_auc_drop_mean": 0.0016468298918476676,
+      "pr_auc_drop_std": 0.0064736270867748885
+    },
+    {
+      "feature": "Dependents",
+      "pr_auc_drop_mean": 0.0014500160783872062,
+      "pr_auc_drop_std": 0.0038168096269174507
+    },
+    {
+      "feature": "MultipleLines",
+      "pr_auc_drop_mean": 0.0007656609214482634,
+      "pr_auc_drop_std": 0.008877000307391006
+    },
+    {
+      "feature": "SeniorCitizen",
+      "pr_auc_drop_mean": 0.0006244022185558529,
+      "pr_auc_drop_std": 0.002642783430603766
+    },
+    {
+      "feature": "PhoneService",
+      "pr_auc_drop_mean": 0.00020198374296175324,
+      "pr_auc_drop_std": 0.0004959957569468536
+    },
+    {
+      "feature": "gender",
+      "pr_auc_drop_mean": -0.00010911975787376571,
+      "pr_auc_drop_std": 0.0007460260911648441
+    },
+    {
+      "feature": "Partner",
+      "pr_auc_drop_mean": -0.00018342403215187986,
+      "pr_auc_drop_std": 0.000717431225577658
+    }
+  ],
+  "churn_rate_by_contract_full_data": {
+    "Month-to-month": {
+      "churn_rate": 0.4271,
+      "n": 3875
+    },
+    "One year": {
+      "churn_rate": 0.1127,
+      "n": 1473
+    },
+    "Two year": {
+      "churn_rate": 0.0283,
+      "n": 1695
+    }
+  },
+  "smoke_run": false,
+  "runtime_seconds": 43.6
+}
